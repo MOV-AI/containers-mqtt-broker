@@ -20,7 +20,7 @@ COPY config/health_check.sh /usr/local/bin/health_check.sh
 COPY config/mqtt-entrypoint.sh /usr/local/bin/mqtt-entrypoint.sh
 
 # Install plugins and health check script
-# 1. HiveMQ InfluxDB Monitoring Extension
+# 1. HiveMQ InfluxDB Monitoring Extension, on unless MQTT_INFLUXDB_ENABLED=false (see mqtt-entrypoint.sh).
 # 2. HiveMQ File RBAC Extension, disabled until MQTT_AUTH_ENABLED=true (see mqtt-entrypoint.sh).
 #    Its sample credentials.xml (known passwords) is removed: users must mount their own.
 USER root
@@ -38,7 +38,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends unzip && \
     rm -f /opt/hivemq/extensions/hivemq-file-rbac-extension/conf/credentials.xml && \
     cp -vf /opt/hivemq/conf/extensions/hivemq-file-rbac-extension/config.xml /opt/hivemq/extensions/hivemq-file-rbac-extension/conf/ && \
     touch /opt/hivemq/extensions/hivemq-file-rbac-extension/DISABLED && \
-    chown -R 10000 /opt/hivemq/extensions/hivemq-file-rbac-extension && \
+    chown -R 10000 /opt/hivemq/extensions/hivemq-file-rbac-extension /opt/hivemq/extensions/hivemq-influxdb-extension && \
     mkdir -p /usr/local/bin && \
     chmod +x /usr/local/bin/health_check.sh /usr/local/bin/mqtt-entrypoint.sh
 
