@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `MQTT_INFLUXDB_ENABLED=false` turns off the HiveMQ InfluxDB extension, for stacks without an
+  InfluxDB, where it logged `Unable to report to InfluxDB` every 10 seconds. On by default.
+
 ## [1.3.0] - 2026-11-19
 
 1.2.3 was published by mistake from the same merge (the release workflow bumps the patch number by
