@@ -99,6 +99,7 @@ docker build -f Dockerfile.mosquitto -t mqtt-edge-broker .
 |----------|---------|-------------|
 | `HIVEMQ_CE_VERSION` | `2026.5` | HiveMQ version |
 | `JAVA_OPTS` | `` | JVM options, including heap cap |
+| `MQTT_INFLUXDB_ENABLED` | `true` | `false` disables the InfluxDB extension. Use it where no InfluxDB runs next to the broker: otherwise the extension logs `Unable to report to InfluxDB` at every report (10 s). |
 
 **Notes**:
 - Adjust `JAVA_OPTS` for production workloads to balance performance and resource usage.
